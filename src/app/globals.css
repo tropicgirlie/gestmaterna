@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Materna design tokens
+   Palette: warm ivory bg, muted rose accent, cool gray borders
+   ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Background: #F5F1EB → HSL 37 29% 93% */
+    --background: 37 29% 93%;
+    /* Foreground: #1E1E1E → HSL 0 0% 12% */
+    --foreground: 0 0% 12%;
+
+    /* Card: slightly lighter paper */
+    --card: 37 33% 96%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 37 33% 96%;
+    --popover-foreground: 0 0% 12%;
+
+    /* Primary: #B05C6B → muted rose */
+    --primary: 349 35% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: #D8D2C8 → warm neutral */
+    --secondary: 38 10% 82%;
+    --secondary-foreground: 0 0% 18%;
+
+    /* Muted: warm stone */
+    --muted: 38 10% 88%;
+    --muted-foreground: 0 0% 42%;
+
+    /* Accent: same rose */
+    --accent: 349 35% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 76% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border: #C9D3DD → cool soft gray */
+    --border: 210 13% 83%;
+    --input: 210 13% 83%;
+    --ring: 349 35% 53%;
+
+    /* Radius: restrained, editorial */
+    --radius: 0.25rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 14%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-accent: 349 30% 58%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-muted: 0 0% 55%;
+  }
+
+  /* Materna does not use dark mode by default — clinical tools
+     need consistent high-contrast light environments. */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    line-height: 1.6;
+  }
+
+  /* Editorial headings */
+  h1, h2, h3 {
+    @apply font-serif;
+    letter-spacing: -0.02em;
+  }
+
+  h4, h5, h6 {
+    @apply font-sans font-semibold;
+    letter-spacing: -0.01em;
+  }
+
+  /* Focus ring: visible but not loud */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Scrollbar styling — subtle */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-materna-surface rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-materna-border;
+  }
+
+  /* Print styles */
+  @media print {
+    body {
+      background: white;
+      color: black;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Materna-specific utilities */
+  .bg-materna-bg { background-color: #F5F1EB; }
+  .bg-materna-paper { background-color: #FAF7F3; }
+  .bg-materna-surface { background-color: #D8D2C8; }
+  .bg-materna-dark { background-color: #2A2422; }
+
+  .text-materna-ink { color: #1E1E1E; }
+  .text-materna-rose { color: #B05C6B; }
+  .text-materna-muted { color: #6B6560; }
+
+  .border-materna-line { border-color: #C9D3DD; }
+  .border-materna-surface { border-color: #D8D2C8; }
+
+  /* Dense table rows */
+  .table-row-hover:hover {
+    background-color: rgba(201, 211, 221, 0.25);
+  }
+
+  /* Clinical note monospace sections */
+  .note-text {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: #1E1E1E;
+  }
+
+  /* Risk flag highlight */
+  .highlight-source {
+    background-color: rgba(176, 92, 107, 0.12);
+    border-bottom: 1px solid rgba(176, 92, 107, 0.35);
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

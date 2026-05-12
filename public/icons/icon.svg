@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Background -->
+  <rect width="192" height="192" fill="#2A2422" rx="24"/>
+  <!-- Letterform M  stylised serif -->
+  <text
+    x="96"
+    y="130"
+    font-family="Georgia, serif"
+    font-size="110"
+    font-weight="400"
+    fill="#F5F1EB"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="-4"
+  >M</text>
+  <!-- Accent line -->
+  <rect x="58" y="148" width="76" height="3" rx="1.5" fill="#B05C6B"/>
+</svg>
