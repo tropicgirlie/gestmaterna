@@ -1,220 +1,564 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, ClipboardList, AlertTriangle, Eye } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 // ─────────────────────────────────────────────────────────────
-// Landing page — editorial, credibility-first
-// No consumer-facing language. Clinician audience only.
+// Materna landing page
+// Editorial aesthetic matching FemHealth.science family
+// Micro-animations: entry fades only. No medical illustrations.
 // ─────────────────────────────────────────────────────────────
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay: i * 0.09, ease: [0.25, 0.1, 0.25, 1] },
+  }),
+};
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-materna-bg flex flex-col">
-      {/* Navigation */}
-      <nav className="border-b border-materna-border bg-materna-bg/90 backdrop-blur-sm sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-serif text-xl text-foreground tracking-tight">Materna</span>
-            <span className="text-[10px] text-muted-foreground font-sans font-medium tracking-widest uppercase">
-              Clinical
-            </span>
+    <div className="min-h-screen bg-[#F5F1EB] flex flex-col font-sans">
+
+      {/* ── Journal metadata bar ── */}
+      <div className="border-b border-[#C9D3DD] bg-[#F5F1EB]">
+        <div className="max-w-6xl mx-auto px-6 py-2 flex items-center justify-between">
+          <p className="text-[10px] font-sans font-medium tracking-[0.18em] text-[#6B6560] uppercase">
+            Materna Clinical&ensp;·&ensp;Postpartum Safety Review&ensp;·&ensp;Clinical Decision Support
+          </p>
+          <p className="text-[10px] font-sans text-[#6B6560] tracking-wide hidden sm:block">
+            A FemHealth.science product
+          </p>
+        </div>
+      </div>
+
+      {/* ── Navigation ── */}
+      <nav className="border-b border-[#C9D3DD] bg-[#F5F1EB]/95 backdrop-blur-sm sticky top-0 z-20">
+        <div className="max-w-6xl mx-auto px-6 h-13 flex items-center justify-between">
+          <div className="flex items-baseline gap-2 py-3">
+            <span className="font-serif text-[1.35rem] text-[#1E1E1E] tracking-tight leading-none">Materna</span>
+            <span className="text-[9px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase leading-none">Clinical</span>
           </div>
-          <Link
-            href="/login"
-            className="text-sm font-medium text-foreground border border-materna-border rounded-sm px-4 py-1.5 hover:bg-materna-surface transition-colors"
-          >
-            Sign in
-          </Link>
+          <div className="flex items-center gap-4">
+            <a href="#how-it-works" className="text-xs text-[#6B6560] hover:text-[#1E1E1E] transition-colors hidden md:block">
+              How it works
+            </a>
+            <a href="#focus" className="text-xs text-[#6B6560] hover:text-[#1E1E1E] transition-colors hidden md:block">
+              Focus areas
+            </a>
+            <Link
+              href="/demo"
+              className="text-xs font-medium text-[#B05C6B] hover:text-[#9a4a59] transition-colors"
+            >
+              Try demo
+            </Link>
+            <Link
+              href="/login"
+              className="text-xs font-medium text-[#1E1E1E] border border-[#C9D3DD] rounded-[3px] px-3.5 py-1.5 hover:bg-[#D8D2C8] transition-colors"
+            >
+              Sign in
+            </Link>
+          </div>
         </div>
       </nav>
 
       <main>
-        {/* Hero */}
-        <section className="max-w-5xl mx-auto px-6 pt-16 pb-14">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium text-materna-rose uppercase tracking-widest mb-4">
-              Maternal Safety · Clinical Decision Support
-            </p>
-            <h1 className="font-serif text-4xl text-foreground leading-tight mb-5">
-              Chart review support for{" "}
-              <em className="not-italic text-materna-rose">postpartum risk</em>
-            </h1>
-            <p className="text-base text-foreground/70 leading-relaxed mb-2 max-w-xl">
-              Materna helps clinical teams review maternal and postpartum cases more
-              systematically — surfacing risk signals from clinical notes and
-              structured data for clinician evaluation.
-            </p>
-            <p className="text-sm text-muted-foreground mb-8 max-w-xl">
-              Designed for obstetricians, midwives, and postpartum care teams.
-              Decision support only — all outputs require qualified clinical review.
-            </p>
 
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 bg-materna-dark text-white text-sm font-medium rounded-sm px-5 py-2.5 hover:bg-materna-dark/90 transition-colors"
-              >
-                Access clinical portal
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 border border-materna-border text-foreground text-sm font-medium rounded-sm px-5 py-2.5 hover:bg-materna-surface transition-colors"
-              >
-                How it works
-              </a>
-            </div>
+        {/* ── Hero ── */}
+        <section className="max-w-6xl mx-auto px-6 pt-14 pb-12">
+          <div className="grid lg:grid-cols-[1fr_380px] gap-12 items-start">
+
+            {/* Left: headline + body */}
+            <motion.div
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.1 } } }}
+            >
+              <motion.p variants={fadeUp} custom={0} className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase mb-5">
+                Maternal Risk Review · Clinical Decision Support
+              </motion.p>
+              <motion.h1 variants={fadeUp} custom={1} className="font-serif text-[2.8rem] leading-[1.12] text-[#1E1E1E] tracking-[-0.025em] mb-6 max-w-[560px]">
+                Chart review for the postpartum cases that cannot be missed.
+              </motion.h1>
+              <motion.p variants={fadeUp} custom={2} className="text-[0.95rem] text-[#3D3835] leading-[1.7] mb-3 max-w-[520px]">
+                Materna extracts risk signals from clinical notes and structured data, surfaces them for clinician review, and tracks every decision in a persistent audit trail.
+              </motion.p>
+              <motion.p variants={fadeUp} custom={3} className="text-sm text-[#6B6560] leading-relaxed mb-8 max-w-[480px]">
+                Designed for obstetricians, certified nurse-midwives, and postpartum care teams.
+                All AI output requires qualified clinical review.
+              </motion.p>
+              <motion.div variants={fadeUp} custom={4} className="flex flex-wrap gap-3">
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center gap-2 bg-[#2A2422] text-white text-sm font-medium rounded-[3px] px-5 py-2.5 hover:bg-[#3d3330] transition-colors"
+                >
+                  View live demo
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-2 border border-[#C9D3DD] text-[#1E1E1E] text-sm font-medium rounded-[3px] px-5 py-2.5 hover:bg-[#D8D2C8] transition-colors"
+                >
+                  Clinical sign in
+                </Link>
+              </motion.div>
+            </motion.div>
+
+            {/* Right: statistical callouts - stagger in */}
+            <motion.div
+              className="space-y-3"
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } }}
+            >
+              {[
+                {
+                  stat: "717",
+                  unit: "deaths",
+                  label: "pregnancy-related deaths in the United States in 2023",
+                  source: "CDC PMSS, MMWR 2025 - most recent published figure",
+                },
+                {
+                  stat: "84%",
+                  unit: "preventable",
+                  label: "of maternal deaths deemed preventable by state maternal mortality review committees",
+                  source: "Trost SL et al. MMWR 2022;71(17):617–623",
+                },
+                {
+                  stat: "53%",
+                  unit: "postpartum",
+                  label: "of pregnancy-related deaths occurred during the postpartum period (after delivery)",
+                  source: "CDC PMSS data 2017–2019; Thoma ME et al. Obstet Gynecol 2023",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.stat}
+                  variants={fadeUp}
+                  custom={i}
+                  className="p-4 border border-[#C9D3DD] bg-white/60 rounded-[3px]"
+                >
+                  <div className="flex items-baseline gap-2 mb-1.5">
+                    <p className="font-serif text-3xl text-[#B05C6B] leading-none tracking-tight">
+                      {item.stat}
+                    </p>
+                    <span className="text-[10px] font-semibold text-[#B05C6B]/70 uppercase tracking-wider">
+                      {item.unit}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#1E1E1E] leading-snug mb-1.5">
+                    {item.label}
+                  </p>
+                  <p className="text-[10px] text-[#6B6560] font-sans">
+                    {item.source}
+                  </p>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </section>
 
-        {/* Divider band */}
-        <div className="w-full border-t border-materna-border bg-materna-surface/40">
-          <div className="max-w-5xl mx-auto px-6 py-3 flex flex-wrap gap-6 items-center">
-            <span className="text-xs text-muted-foreground">
-              For qualified healthcare professionals
-            </span>
-            <span className="text-materna-border">·</span>
-            <span className="text-xs text-muted-foreground">
-              Decision support · Not a diagnostic tool
-            </span>
-            <span className="text-materna-border">·</span>
-            <span className="text-xs text-muted-foreground">
-              Organisation access required
-            </span>
+        {/* ── Dark evidence band ── */}
+        <div className="bg-[#2A2422] border-y border-[#3d3330]">
+          <div className="max-w-6xl mx-auto px-6 py-10">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-7">
+              The published evidence base
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {[
+                {
+                  figure: "40%+",
+                  text: "of postpartum women do not attend their scheduled 6-week follow-up appointment",
+                  source: "ACOG Postpartum Taskforce, Committee Opinion 736, 2018",
+                  note: "A structural care gap, not just a patient compliance issue",
+                },
+                {
+                  figure: "58%",
+                  text: "of UK maternal deaths from sepsis had substandard care as a contributing factor",
+                  source: "MBRRACE-UK Saving Lives, Improving Mothers' Care, 2023",
+                  note: "Includes missed or delayed clinical recognition",
+                },
+                {
+                  figure: "2–4×",
+                  text: "higher 30-day readmission risk with uncontrolled postpartum hypertension versus normotensive patients",
+                  source: "Hirshberg AD et al. Obstet Gynecol 2019;133:26–33",
+                  note: "Postpartum hypertension is the leading cause of maternal readmission",
+                },
+                {
+                  figure: "1 in 13",
+                  text: "breastfeeding mothers receives a drug classified as 'avoid' or 'use with caution' in LactMed",
+                  source: "Rowe H et al. Br J Clin Pharmacol 2013;76:827–835",
+                  note: "Codeine, tramadol, and certain psychotropics are the most common",
+                },
+              ].map((item) => (
+                <div key={item.figure}>
+                  <p className="font-serif text-4xl text-white leading-none mb-2 tracking-tight">
+                    {item.figure}
+                  </p>
+                  <p className="text-sm text-white/75 leading-relaxed mb-1.5">
+                    {item.text}
+                  </p>
+                  <p className="text-[10px] text-white/35 font-sans mb-1">
+                    {item.source}
+                  </p>
+                  <p className="text-[10px] text-white/25 font-sans italic">
+                    {item.note}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Value props */}
-        <section
-          id="how-it-works"
-          className="max-w-5xl mx-auto px-6 py-14"
-        >
-          <h2 className="font-serif text-2xl text-foreground mb-2">
-            Structured review support
-          </h2>
-          <p className="text-sm text-muted-foreground mb-10 max-w-lg">
-            Materna works alongside your clinical workflow — not in place of it.
+        {/* ── How it works ── */}
+        <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-16">
+          <div className="flex items-baseline gap-3 mb-2">
+            <h2 className="font-serif text-[2rem] text-[#1E1E1E]">How Materna works</h2>
+          </div>
+          {/* No decorative illustrations here - process steps speak for themselves */}
+          <p className="text-sm text-[#6B6560] mb-10 max-w-lg leading-relaxed">
+            Materna works inside your existing clinical workflow - not instead of it. Every output is a starting point for clinician review, not a conclusion.
           </p>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-0 lg:grid-cols-4">
             {[
               {
-                icon: ClipboardList,
-                title: "Note extraction",
-                body: "Submit a clinical note. Key entities — vitals, labs, medications, symptoms — are extracted and structured for review.",
+                n: "01",
+                title: "Submit the clinical note",
+                body: "Paste a progress note, discharge summary, or nursing note. Add optional structured data: blood pressure readings, lab values, current medications.",
               },
               {
-                icon: AlertTriangle,
-                title: "Risk signal review",
-                body: "Signals are mapped to a constrained maternal risk taxonomy. Each flag shows its source evidence and suggested review actions.",
+                n: "02",
+                title: "Entities are extracted",
+                body: "Key clinical entities - vitals, labs, medications, symptoms, social factors - are extracted from the note text and structured for analysis.",
               },
               {
-                icon: Eye,
-                title: "Clinician confirmation",
-                body: "Every flag awaits clinician confirmation, dismissal, or escalation. AI output and clinical judgment are always tracked separately.",
+                n: "03",
+                title: "Risk signals are flagged",
+                body: "Signals are mapped to a constrained maternal taxonomy. Each flag cites its source evidence - the sentence, vital, or lab that triggered it.",
               },
               {
-                icon: ShieldCheck,
-                title: "Audit trail",
-                body: "All actions are logged — extraction runs, clinician reviews, flag status changes. Supporting accountability and care handover.",
+                n: "04",
+                title: "Clinician confirms or dismisses",
+                body: "Every flag awaits clinician action. Confirm, dismiss, or mark for follow-up. Suggested review actions are proposals - not clinical orders.",
               },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="p-5 rounded-sm border border-materna-border bg-card"
-                >
-                  <div className="h-8 w-8 rounded-sm bg-materna-surface flex items-center justify-center mb-4">
-                    <Icon className="h-4 w-4 text-materna-rose" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-sm font-semibold mb-1.5">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {item.body}
+            ].map((step, i) => (
+              <div
+                key={step.n}
+                className={`p-6 border-t border-[#C9D3DD] ${i < 3 ? "lg:border-r" : ""}`}
+              >
+                <p className="font-serif text-[2.5rem] text-[#D8D2C8] leading-none mb-4 tracking-tight">
+                  {step.n}
+                </p>
+                <h3 className="text-sm font-semibold text-[#1E1E1E] mb-2 leading-snug">
+                  {step.title}
+                </h3>
+                <p className="text-xs text-[#6B6560] leading-relaxed">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Worked example ── */}
+        <section className="border-t border-[#C9D3DD] bg-[#FAF7F3]">
+          <div className="max-w-6xl mx-auto px-6 py-16">
+            <p className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase mb-3">
+              Worked example
+            </p>
+            <h2 className="font-serif text-[2rem] text-[#1E1E1E] mb-2">
+              A real note, made reviewable
+            </h2>
+            <p className="text-sm text-[#6B6560] mb-10 max-w-lg leading-relaxed">
+              Below is a fictional clinical note and the risk flags Materna would surface for clinician review. All patient data is fictional and for demonstration only.
+            </p>
+
+            <div className="grid lg:grid-cols-[1fr_440px] gap-6">
+              {/* Note excerpt */}
+              <div>
+                <p className="text-xs font-semibold text-[#6B6560] uppercase tracking-wide mb-2">
+                  Source note (fictional)
+                </p>
+                <div className="bg-white border border-[#C9D3DD] rounded-[3px] p-5">
+                  <p className="text-xs font-sans font-medium text-[#6B6560] mb-3">
+                    Progress note · POD5 post-LTCS · Postpartum ward
+                  </p>
+                  <p className="text-[0.8125rem] text-[#1E1E1E] leading-[1.75] font-mono">
+                    POD5 post-LTCS. Patient is a 32-year-old G2P2 who underwent repeat low transverse cesarean at 38+2 weeks. Reports{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      worsening headache rated 7/10
+                    </mark>
+                    , predominantly frontal, with{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      blurred vision intermittently over past 12 hours
+                    </mark>
+                    . BP this morning:{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      158/102 mmHg
+                    </mark>
+                    . Repeat BP 1 hour later:{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      155/99 mmHg
+                    </mark>
+                    .{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      Urine dipstick: protein 2+
+                    </mark>
+                    .{" "}
+                    <mark className="bg-[rgba(176,92,107,0.12)] border-b border-[rgba(176,92,107,0.35)] rounded-[2px] px-0.5">
+                      Platelet count 92 × 10⁹/L
+                    </mark>
+                    . Currently breastfeeding.
+                  </p>
+                  <p className="text-[10px] text-[#6B6560] mt-3 pt-3 border-t border-[#C9D3DD]">
+                    ↑ Highlighted spans = source evidence cited in each flag below
                   </p>
                 </div>
-              );
-            })}
+              </div>
+
+              {/* Extracted flag */}
+              <div className="space-y-3">
+                <p className="text-xs font-semibold text-[#6B6560] uppercase tracking-wide mb-2">
+                  Extracted risk flags (awaiting clinician review)
+                </p>
+
+                <div className="bg-white border border-[#C9D3DD] rounded-[3px] p-4 space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-orange-200 bg-orange-50 text-orange-700 px-2 py-0.5 text-xs font-medium shrink-0 mt-0.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />High
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#1E1E1E] leading-snug">
+                        Possible postpartum preeclampsia
+                      </p>
+                      <p className="text-xs text-[#6B6560] mt-0.5">Possible preeclampsia signal</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[#3D3835] leading-relaxed">
+                    Two BP readings ≥150/100 (158/102, 155/99), proteinuria 2+, frontal headache, blurred vision, and platelets 92 × 10⁹/L meet ACOG PB222 criteria for preeclampsia with severe features - even without severe-range BP (≥160/110). Full evaluation warranted.
+                  </p>
+                  <div className="space-y-1.5 pt-1">
+                    <p className="text-[10px] font-semibold text-[#6B6560] uppercase tracking-wide">Source evidence</p>
+                    {[
+                      { type: "Vital", text: "BP 158/102 → above ACOG treatment threshold ≥150/100" },
+                      { type: "Vital", text: "BP 155/99 post-labetalol → inadequate response" },
+                      { type: "Lab", text: "Urine protein 2+ dipstick → formal quantification pending" },
+                      { type: "Lab", text: "Platelets 92 × 10⁹/L → below 100 (ACOG severe-features criterion)" },
+                      { type: "Note", text: '"worsening headache 7/10, blurred vision" → CNS criteria' },
+                    ].map((ev) => (
+                      <div key={ev.text} className="flex gap-2 items-start">
+                        <span className="text-[10px] font-medium text-[#6B6560] w-10 shrink-0 mt-0.5">{ev.type}</span>
+                        <span className="text-xs text-[#3D3835]">{ev.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="pt-1 border-t border-[#C9D3DD]">
+                    <p className="text-[10px] text-[#6B6560] mb-2">
+                      Guideline basis: ACOG PB222 (2020) · NICE NG133 (2019) · RCOG GTG10a (2022)
+                    </p>
+                    <div className="flex gap-2">
+                      <button className="text-xs font-medium border border-emerald-200 text-emerald-700 rounded-[3px] px-2.5 py-1 bg-emerald-50 cursor-default">
+                        Confirm
+                      </button>
+                      <button className="text-xs font-medium border border-[#C9D3DD] text-[#6B6560] rounded-[3px] px-2.5 py-1 cursor-default">
+                        Needs info
+                      </button>
+                      <button className="text-xs font-medium border border-[#C9D3DD] text-[#6B6560] rounded-[3px] px-2.5 py-1 cursor-default">
+                        Dismiss
+                      </button>
+                      <span className="ml-auto text-[10px] text-[#6B6560] self-center">87% signal confidence</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-[#C9D3DD] rounded-[3px] p-4">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-amber-200 bg-amber-50 text-amber-700 px-2 py-0.5 text-xs font-medium">
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />Moderate
+                    </span>
+                    <p className="text-sm font-semibold text-[#1E1E1E]">Oxycodone prescribed - breastfeeding patient, POD5</p>
+                  </div>
+                  <p className="text-xs text-[#6B6560] leading-relaxed">
+                    Oxycodone transfers to breast milk (M/P ratio 3.4, LactMed). At POD5 with ibuprofen 600mg q6h already prescribed, review whether opioid is still clinically required. ACOG analgesic ladder supports non-opioid-first by POD3–5 post-caesarean.
+                  </p>
+                </div>
+
+                <Link
+                  href="/demo"
+                  className="flex items-center justify-between p-3 border border-dashed border-[#B05C6B]/40 rounded-[3px] text-sm text-[#B05C6B] hover:bg-[rgba(176,92,107,0.04)] transition-colors group"
+                >
+                  <span>Explore this case in the live demo</span>
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Focus areas */}
-        <section className="border-t border-materna-border bg-materna-surface/30">
-          <div className="max-w-5xl mx-auto px-6 py-14">
-            <div className="grid gap-10 md:grid-cols-2">
-              <div>
-                <h2 className="font-serif text-2xl text-foreground mb-3">
-                  Initial focus areas
-                </h2>
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                  Materna is currently built around postpartum and maternal risk —
-                  the period where clinical gaps are most consequential.
+        {/* ── Focus areas ── */}
+        <section id="focus" className="max-w-6xl mx-auto px-6 py-16">
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <p className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase mb-3">
+                Clinical scope
+              </p>
+              <h2 className="font-serif text-[2rem] text-[#1E1E1E] mb-3 leading-tight">
+                Initial focus:<br />postpartum risk
+              </h2>
+              <p className="text-sm text-[#6B6560] mb-8 leading-relaxed">
+                Materna is built around the postpartum period - where evidence gaps, discharge pressure, and clinical complexity intersect. These are the areas with the clearest evidence base and the highest preventable-harm burden.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  { label: "Postpartum hypertension and preeclampsia signals", desc: "BP trend analysis, proteinuria, symptom correlation" },
+                  { label: "Infection and endometritis warning signs", desc: "Fever, leukocytosis, wound assessment, lochia changes" },
+                  { label: "Haemorrhage-related concerns and anaemia", desc: "Hb trends, urine output, iron supplementation gaps" },
+                  { label: "Medication safety in postpartum context", desc: "Drug interactions, breastfeeding safety, opioid review" },
+                  { label: "Follow-up gaps after discharge", desc: "Missed appointments, unresolved labs, no care plan" },
+                ].map((item) => (
+                  <li key={item.label} className="flex gap-3 items-start">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#B05C6B] mt-2 shrink-0" />
+                    <div>
+                      <p className="text-sm text-[#1E1E1E] font-medium">{item.label}</p>
+                      <p className="text-xs text-[#6B6560] mt-0.5">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              {/* Who uses it */}
+              <p className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase mb-3">
+                Who it&rsquo;s for
+              </p>
+              {[
+                {
+                  role: "Obstetricians & MFM",
+                  desc: "Systematic risk review for complex postpartum cases. Flag signals before they escalate.",
+                },
+                {
+                  role: "Certified Nurse-Midwives",
+                  desc: "Structured medication and infection review. Structured follow-up task tracking.",
+                },
+                {
+                  role: "Postpartum care teams",
+                  desc: "Handover support. Audit trail of what was reviewed and by whom.",
+                },
+                {
+                  role: "Clinical governance",
+                  desc: "Aggregate flag data. Missed-care signal tracking across the service.",
+                },
+              ].map((item) => (
+                <div key={item.role} className="p-4 border border-[#C9D3DD] bg-[#FAF7F3] rounded-[3px]">
+                  <p className="text-sm font-semibold text-[#1E1E1E] mb-1">{item.role}</p>
+                  <p className="text-xs text-[#6B6560] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+
+              {/* Important notice */}
+              <div className="p-4 border border-[#C9D3DD] bg-[#FAF7F3] rounded-[3px]">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-[#6B6560] mb-2">
+                  Clinical governance notice
                 </p>
-                <ul className="space-y-2.5">
-                  {[
-                    "Postpartum hypertension and preeclampsia signals",
-                    "Infection and endometritis warning signs",
-                    "Haemorrhage-related concerns and anaemia",
-                    "Medication safety in postpartum and breastfeeding context",
-                    "Follow-up gaps after discharge",
-                  ].map((item) => (
-                    <li key={item} className="flex gap-2.5 items-start text-sm">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-materna-rose mt-2 shrink-0"
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="p-5 rounded-sm border border-materna-border bg-card">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-                  Important notice
+                <p className="text-xs text-[#3D3835] leading-relaxed">
+                  Materna is a clinical decision support tool. It does not diagnose, prescribe, or replace the judgment of qualified healthcare professionals. All AI outputs require qualified review before any clinical action is taken.
                 </p>
-                <p className="text-sm leading-relaxed text-foreground mb-3">
-                  Materna is a clinical decision support tool. It does not diagnose,
-                  prescribe, or replace the judgment of qualified healthcare professionals.
-                </p>
-                <p className="text-sm leading-relaxed text-foreground mb-3">
-                  All AI-generated outputs must be reviewed and confirmed by a
-                  qualified clinician before any clinical action is taken.
-                </p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  For validated clinical guidelines, refer to your institution&apos;s
-                  protocols and relevant national guidance (NICE, ACOG, RCOG, etc.).
+                <p className="text-xs text-[#6B6560] mt-2 leading-relaxed">
+                  For validated clinical guidelines, refer to your institution&apos;s protocols and relevant national guidance (NICE, ACOG, RCOG).
                 </p>
               </div>
             </div>
           </div>
         </section>
+
+        {/* ── CTA band ── */}
+        <div className="border-t border-[#C9D3DD] bg-[#2A2422]">
+          <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-serif text-2xl text-white mb-1">
+                See Materna in action
+              </h2>
+              <p className="text-sm text-white/55">
+                Explore the full clinical portal with demo cases - no sign-up required.
+              </p>
+            </div>
+            <div className="flex gap-3 shrink-0">
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 bg-[#B05C6B] text-white text-sm font-medium rounded-[3px] px-5 py-2.5 hover:bg-[#9a4a59] transition-colors"
+              >
+                Open demo portal
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 border border-white/25 text-white/80 text-sm font-medium rounded-[3px] px-5 py-2.5 hover:bg-white/10 transition-colors"
+              >
+                Sign in
+              </Link>
+            </div>
+          </div>
+        </div>
       </main>
 
-      {/* Footer */}
-      <footer className="mt-auto bg-materna-dark">
-        <div className="max-w-5xl mx-auto px-6 py-8 flex flex-wrap gap-6 items-start justify-between">
-          <div>
-            <div className="flex items-baseline gap-1.5 mb-1">
-              <span className="font-serif text-base text-white">Materna</span>
-              <span className="text-[10px] text-white/40 font-sans font-medium tracking-widest uppercase">
-                Clinical
-              </span>
+      {/* ── Footer ── */}
+      <footer className="bg-[#2A2422] border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="grid sm:grid-cols-3 gap-6 mb-8">
+            <div>
+              <div className="flex items-baseline gap-1.5 mb-2">
+                <span className="font-serif text-base text-white">Materna</span>
+                <span className="text-[9px] text-white/40 font-sans font-semibold tracking-[0.2em] uppercase">Clinical</span>
+              </div>
+              <p className="text-xs text-white/40 leading-relaxed">
+                A sister product of{" "}
+                <a
+                  href="https://femhealth.science"
+                  className="underline underline-offset-2 hover:text-white/65 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  FemHealth.science
+                </a>
+              </p>
             </div>
-            <p className="text-xs text-white/40">
-              A sister product of{" "}
-              <a
-                href="https://femhealth.science"
-                className="underline underline-offset-2 hover:text-white/70 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                FemHealth.science
-              </a>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-2">Product</p>
+              <ul className="space-y-1.5">
+                {[
+                  { label: "Demo portal", href: "/demo" },
+                  { label: "Sign in", href: "/login" },
+                ].map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="text-xs text-white/45 hover:text-white/75 transition-colors">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-2">Docs</p>
+              <ul className="space-y-1.5">
+                {[
+                  "Risk taxonomy",
+                  "AI extraction",
+                  "Data & privacy",
+                ].map((l) => (
+                  <li key={l}>
+                    <span className="text-xs text-white/30">{l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="pt-6 border-t border-white/10">
+            <p className="text-xs text-white/25 leading-relaxed max-w-2xl">
+              Clinical decision support only. Does not constitute medical advice. For use by qualified healthcare professionals within appropriate clinical governance frameworks. Materna has not been validated as a medical device. Your organisation is responsible for ensuring appropriate governance before use in patient care settings.
             </p>
           </div>
-          <p className="text-xs text-white/30 max-w-xs leading-relaxed">
-            Clinical decision support only. Does not constitute medical advice.
-            For use by qualified healthcare professionals within appropriate clinical governance frameworks.
-          </p>
         </div>
       </footer>
     </div>

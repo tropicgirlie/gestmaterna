@@ -35,7 +35,7 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // Protected app routes — require authentication
+  // Protected app routes - require authentication
   const isAppRoute = pathname.startsWith("/dashboard") ||
     pathname.startsWith("/cases") ||
     pathname.startsWith("/settings");
@@ -46,7 +46,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  // Already authenticated — redirect away from auth pages
+  // Already authenticated - redirect away from auth pages
   if (user && (pathname === "/login" || pathname === "/")) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }

@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (!extractResult.success) {
-      // Mark note as failed but don't crash — return caseId for manual review
+      // Mark note as failed but don't crash - return caseId for manual review
       await serviceClient
         .from("source_notes")
         .update({ extraction_status: "failed", extraction_error: extractResult.error })
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
       });
 
       return NextResponse.json(
-        { caseId, warning: "Extraction failed — case created for manual review", error: extractResult.error },
+        { caseId, warning: "Extraction failed - case created for manual review", error: extractResult.error },
         { status: 207 }
       );
     }

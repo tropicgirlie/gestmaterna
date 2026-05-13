@@ -18,7 +18,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Materna — Maternal Risk Review",
+    default: "Materna - Maternal Risk Review",
     template: "%s · Materna",
   },
   description:
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   robots: {
-    index: false, // Clinical tool — not indexed
+    index: false, // Clinical tool - not indexed
     follow: false,
   },
 };

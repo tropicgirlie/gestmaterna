@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // ─────────────────────────────────────────────────────────────
-// Risk taxonomy schemas — constrained output from AI risk analysis
+// Risk taxonomy schemas - constrained output from AI risk analysis
 // ─────────────────────────────────────────────────────────────
 
 export const RISK_TYPES = [
@@ -35,13 +35,13 @@ export const RiskFlagOutputSchema = z.object({
   risk_type: z.enum(RISK_TYPES),
   severity: z.enum(SEVERITY_LEVELS),
   title: z.string().min(1).max(200),
-  // Plain clinical language — no dramatic or alarmist phrasing
+  // Plain clinical language - no dramatic or alarmist phrasing
   description: z.string().min(10).max(800),
   evidence_sources: z.array(EvidenceSourceSchema).min(1).max(8),
   suggested_actions: z.array(SuggestedActionSchema).min(1).max(6),
-  // Confidence must be conservative — AI should not overstate certainty
+  // Confidence must be conservative - AI should not overstate certainty
   confidence: z.number().min(0).max(1),
-  // Brief internal reasoning — not shown to user verbatim
+  // Brief internal reasoning - not shown to user verbatim
   reasoning: z.string().max(500),
 });
 

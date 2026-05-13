@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // Materna database types
-// Mirrors the Supabase schema — keep in sync with migrations.
+// Mirrors the Supabase schema - keep in sync with migrations.
 // ─────────────────────────────────────────────────────────────
 
 export type OrgPlan = "trial" | "clinical" | "enterprise";

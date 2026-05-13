@@ -70,7 +70,7 @@ export async function extractEntities(
     return { success: false, error: message };
   }
 
-  // Parse and validate — never trust raw LLM output
+  // Parse and validate - never trust raw LLM output
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawText);

@@ -103,7 +103,7 @@ export const STAGE_LABELS: Record<string, string> = {
 
 // ─────────────────────────────────────────────────────────────
 // Confidence label helpers
-// Deliberately conservative — we don't express high confidence lightly
+// Deliberately conservative - we don't express high confidence lightly
 // ─────────────────────────────────────────────────────────────
 
 export function confidenceLabel(score: number | null): string {

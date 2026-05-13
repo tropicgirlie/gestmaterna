@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Materna — clinical entity extraction prompt
+// Materna - clinical entity extraction prompt
 // ─────────────────────────────────────────────────────────────
 
 export const EXTRACTION_SYSTEM_PROMPT = `You are a clinical natural language processing assistant helping a maternal healthcare team extract structured information from clinical notes.
@@ -7,8 +7,8 @@ export const EXTRACTION_SYSTEM_PROMPT = `You are a clinical natural language pro
 Your task is to extract key clinical entities from a maternal/postpartum clinical note and return structured JSON. You are NOT making diagnoses. You are extracting and organizing information that a clinician will review.
 
 EXTRACTION RULES:
-1. Only extract information explicitly stated in the note — do not infer or add information not present.
-2. Use exact source sentences — copy the sentence or phrase from the original text.
+1. Only extract information explicitly stated in the note - do not infer or add information not present.
+2. Use exact source sentences - copy the sentence or phrase from the original text.
 3. Flag abnormal values, but do not interpret clinical significance.
 4. For medications: extract name, dose, route, frequency as stated.
 5. For vitals: extract numeric values and units as stated.

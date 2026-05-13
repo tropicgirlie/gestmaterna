@@ -56,10 +56,10 @@ export default async function SettingsPage() {
                 <h2 className="text-sm font-semibold">Clinician profile</h2>
                 <Separator />
                 <div className="space-y-3 text-sm">
-                  <Row label="Email" value={user?.email ?? "—"} />
+                  <Row label="Email" value={user?.email ?? "-"} />
                   <Row label="Display name" value={profile?.display_name ?? "Not set"} />
                   <Row label="Title / role" value={profile?.title ?? "Not set"} />
-                  <Row label="Organisation role" value={membership?.role ?? "—"} />
+                  <Row label="Organisation role" value={membership?.role ?? "-"} />
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Profile editing coming in a future release. Contact your administrator to update credentials.
@@ -73,10 +73,10 @@ export default async function SettingsPage() {
                 <h2 className="text-sm font-semibold">Organisation</h2>
                 <Separator />
                 <div className="space-y-3 text-sm">
-                  <Row label="Name" value={org?.name ?? "—"} />
-                  <Row label="Slug" value={org?.slug ?? "—"} mono />
-                  <Row label="Plan" value={org?.plan ?? "—"} />
-                  <Row label="Your role" value={membership?.role ?? "—"} />
+                  <Row label="Name" value={org?.name ?? "-"} />
+                  <Row label="Slug" value={org?.slug ?? "-"} mono />
+                  <Row label="Plan" value={org?.plan ?? "-"} />
+                  <Row label="Your role" value={membership?.role ?? "-"} />
                 </div>
                 <div className="pt-2 p-3 rounded-sm bg-blue-50 border border-blue-200 text-xs text-blue-700">
                   To manage team members, billing, or organisation settings, contact your Materna administrator.

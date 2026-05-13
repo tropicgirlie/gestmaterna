@@ -67,7 +67,7 @@ export function RiskPanel({ flags, onReviewFlag, showFilters = true, className }
         <div className="flex items-center gap-2 px-3 py-2 rounded-sm bg-orange-50 border border-orange-200">
           <AlertTriangle className="h-4 w-4 text-orange-600 shrink-0" />
           <p className="text-xs text-orange-700 font-medium">
-            High-priority signals present — clinician review required
+            High-priority signals present - clinician review required
           </p>
         </div>
       )}

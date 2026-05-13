@@ -1,7 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-// Server-side Supabase client — uses cookies for session
+// Server-side Supabase client - uses cookies for session
 export async function createClient() {
   const cookieStore = await cookies();
 
@@ -28,7 +28,7 @@ export async function createClient() {
   );
 }
 
-// Service role client — only use server-side for AI writes, never expose to client
+// Service role client - only use server-side for AI writes, never expose to client
 export function createServiceClient() {
   const { createClient } = require("@supabase/supabase-js");
   return createClient(

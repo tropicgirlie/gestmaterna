@@ -20,7 +20,7 @@ const buttonVariants = cva(
           "hover:bg-accent/10 hover:text-foreground",
         link:
           "text-primary underline-offset-4 hover:underline",
-        // Clinical: quiet, minimal — used for inline review actions
+        // Clinical: quiet, minimal - used for inline review actions
         clinical:
           "border border-materna-border bg-materna-paper text-foreground hover:bg-materna-surface",
       },
