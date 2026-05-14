@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { RiskFlag } from "./RiskFlag";
-import { Button } from "@/components/ui/button";
 import { cn, sortFlagsBySeverity } from "@/lib/utils";
 import type { RiskFlag as RiskFlagType, FlagReviewStatus } from "@/types/database";
 

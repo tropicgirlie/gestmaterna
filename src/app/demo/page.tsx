@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  FilePlus,
   AlertTriangle,
   Clock,
   CheckCircle2,
@@ -11,6 +10,15 @@ import {
 import { ALL_DEMO_CASES, DEMO_DATA_BY_CASE, DEMO_ORG } from "@/lib/demo-data";
 import { cn, STAGE_LABELS } from "@/lib/utils";
 import type { Case } from "@/types/database";
+
+export const dynamic = "force-dynamic";
+
+function getGreeting(): string {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
 
 const PRIORITY_BAR: Record<string, string> = {
   critical: "bg-red-500",
@@ -83,7 +91,7 @@ export default function DemoDashboardPage() {
           {/* Greeting + context */}
           <div className="border-b border-[#C9D3DD] pb-5">
             <h1 className="font-serif text-[1.6rem] text-[#1E1E1E] leading-tight mb-1">
-              Good afternoon
+              {getGreeting()}
             </h1>
             <p className="text-sm text-[#6B6560]">
               {ALL_DEMO_CASES.length} active cases · {totalHigh} high-priority flags awaiting review ·{" "}
@@ -103,7 +111,7 @@ export default function DemoDashboardPage() {
               },
               {
                 label: "Urgent / elevated",
-                value: urgentCases.length + 2,
+                value: urgentCases.length,
                 icon: AlertTriangle,
                 sub: "Needs priority review",
                 color: "text-orange-600",

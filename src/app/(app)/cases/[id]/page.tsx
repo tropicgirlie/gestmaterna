@@ -70,7 +70,6 @@ async function CaseDetailContent({ id }: { id: string }) {
   const highPriorityFlags = flagList.filter(
     (f) => f.severity === "critical" || f.severity === "high"
   );
-  const latestNote = noteList[0];
   const latestVital = vitalList[0];
 
   return (

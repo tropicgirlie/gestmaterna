@@ -2,26 +2,36 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { AnatomicalFigurePlaceholder } from "@/components/landing/AnatomicalFigurePlaceholder";
 
-// ─────────────────────────────────────────────────────────────
-// Materna landing page
-// Editorial aesthetic matching FemHealth.science family
-// Micro-animations: entry fades only. No medical illustrations.
-// ─────────────────────────────────────────────────────────────
+// Editorial landing: micro-motion only; anatomical slot is an explicit non-clinical placeholder.
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, delay: i * 0.09, ease: [0.25, 0.1, 0.25, 1] },
-  }),
-};
+const DOCS_BASE =
+  "https://github.com/tropicgirlie/gestmaterna/blob/main";
 
-export default function LandingPage() {
+function LandingContent() {
+  const reduceMotion = useReducedMotion();
+
+  const fadeUp = {
+    hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 14 },
+    show: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: reduceMotion
+        ? { duration: 0 }
+        : { duration: 0.42, delay: i * 0.08, ease: [0.25, 0.1, 0.25, 1] },
+    }),
+  };
+
   return (
-    <div className="min-h-screen bg-[#F5F1EB] flex flex-col font-sans">
+    <div className="relative min-h-screen bg-[#F5F1EB] flex flex-col font-sans">
+      <a
+        href="#main-content"
+        className="absolute left-4 top-[-120px] z-[100] rounded-[3px] bg-[#2A2422] px-3 py-2 text-sm text-white transition-[top] focus:top-4 focus:outline-none focus:ring-2 focus:ring-[#B05C6B] focus:ring-offset-2 focus:ring-offset-[#F5F1EB]"
+      >
+        Skip to main content
+      </a>
 
       {/* ── Journal metadata bar ── */}
       <div className="border-b border-[#C9D3DD] bg-[#F5F1EB]">
@@ -65,23 +75,34 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
 
         {/* ── Hero ── */}
-        <section className="max-w-6xl mx-auto px-6 pt-14 pb-12">
+        <section className="max-w-6xl mx-auto px-6 pt-14 pb-10">
+          <p className="text-xs text-[#6B6560] border border-[#C9D3DD] bg-white/70 rounded-[3px] px-3 py-2 mb-6 max-w-2xl">
+            <span className="font-medium text-[#1E1E1E]">For clinicians and clinical governance only.</span>{" "}
+            This site is not medical advice for patients. If you are unwell postpartum, contact your clinician
+            or local emergency services.
+          </p>
           <div className="grid lg:grid-cols-[1fr_380px] gap-12 items-start">
 
             {/* Left: headline + body */}
             <motion.div
               initial="hidden"
               animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.1 } } }}
+              variants={{
+                show: {
+                  transition: {
+                    staggerChildren: reduceMotion ? 0 : 0.1,
+                  },
+                },
+              }}
             >
               <motion.p variants={fadeUp} custom={0} className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.2em] uppercase mb-5">
                 Maternal Risk Review · Clinical Decision Support
               </motion.p>
               <motion.h1 variants={fadeUp} custom={1} className="font-serif text-[2.8rem] leading-[1.12] text-[#1E1E1E] tracking-[-0.025em] mb-6 max-w-[560px]">
-                Chart review for the postpartum cases that cannot be missed.
+                Chart review for time-sensitive postpartum risk.
               </motion.h1>
               <motion.p variants={fadeUp} custom={2} className="text-[0.95rem] text-[#3D3835] leading-[1.7] mb-3 max-w-[520px]">
                 Materna extracts risk signals from clinical notes and structured data, surfaces them for clinician review, and tracks every decision in a persistent audit trail.
@@ -112,7 +133,14 @@ export default function LandingPage() {
               className="space-y-3"
               initial="hidden"
               animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } }}
+              variants={{
+                show: {
+                  transition: {
+                    staggerChildren: reduceMotion ? 0 : 0.12,
+                    delayChildren: reduceMotion ? 0 : 0.28,
+                  },
+                },
+              }}
             >
               {[
                 {
@@ -157,6 +185,25 @@ export default function LandingPage() {
                 </motion.div>
               ))}
             </motion.div>
+          </div>
+
+          {/* Clinical context figure (placeholder artwork slot) */}
+          <div className="mt-10 pt-10 border-t border-[#C9D3DD] grid lg:grid-cols-[1fr,minmax(0,320px)] gap-10 items-start">
+            <div>
+              <p className="text-[11px] font-sans font-semibold text-[#B05C6B] tracking-[0.18em] uppercase mb-3">
+                Clinical context
+              </p>
+              <p className="text-sm text-[#3D3835] leading-relaxed max-w-prose mb-4">
+                Postpartum physiology and pelvic recovery sit at the centre of hypertension, infection, and medication
+                safety reviews. Materna stays note- and labs-first; a future figure lane can carry licensed teaching
+                media alongside cited evidence bands.
+              </p>
+              <p className="text-xs text-[#6B6560] leading-relaxed max-w-prose">
+                We use a restrained wireframe placeholder here deliberately: it signals &ldquo;room for anatomical reference&rdquo;
+                without implying diagnostic imaging or patient-specific morphology.
+              </p>
+            </div>
+            <AnatomicalFigurePlaceholder />
           </div>
         </section>
 
@@ -217,7 +264,6 @@ export default function LandingPage() {
           <div className="flex items-baseline gap-3 mb-2">
             <h2 className="font-serif text-[2rem] text-[#1E1E1E]">How Materna works</h2>
           </div>
-          {/* No decorative illustrations here - process steps speak for themselves */}
           <p className="text-sm text-[#6B6560] mb-10 max-w-lg leading-relaxed">
             Materna works inside your existing clinical workflow - not instead of it. Every output is a starting point for clinician review, not a conclusion.
           </p>
@@ -542,15 +588,36 @@ export default function LandingPage() {
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-2">Docs</p>
               <ul className="space-y-1.5">
-                {[
-                  "Risk taxonomy",
-                  "AI extraction",
-                  "Data & privacy",
-                ].map((l) => (
-                  <li key={l}>
-                    <span className="text-xs text-white/30">{l}</span>
-                  </li>
-                ))}
+                <li>
+                  <a
+                    href={`${DOCS_BASE}/RISK_TAXONOMY.md`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-white/45 hover:text-white/80 underline underline-offset-2"
+                  >
+                    Risk taxonomy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${DOCS_BASE}/AI_PROMPTS.md`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-white/45 hover:text-white/80 underline underline-offset-2"
+                  >
+                    AI extraction
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`${DOCS_BASE}/ARCHITECTURE.md`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-white/45 hover:text-white/80 underline underline-offset-2"
+                  >
+                    Architecture &amp; data boundaries
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -563,4 +630,8 @@ export default function LandingPage() {
       </footer>
     </div>
   );
+}
+
+export default function LandingPage() {
+  return <LandingContent />;
 }

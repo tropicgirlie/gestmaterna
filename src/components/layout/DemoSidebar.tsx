@@ -2,29 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  FilePlus,
-  AlertTriangle,
-  ChevronRight,
-} from "lucide-react";
+import { LayoutDashboard, AlertTriangle, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  {
-    href: "/demo",
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    description: "Case overview",
-    exact: true,
-  },
-  {
-    href: "/demo/case/demo-case-1",
-    label: "Case 2025-0041",
-    icon: FilePlus,
-    description: "Postpartum HTN",
-    exact: false,
-  },
+const DEMO_CASE_LINKS = [
+  { href: "/demo/case/demo-case-1", label: "CASE-2025-0041", sub: "Postpartum HTN", flag: "high" as const },
+  { href: "/demo/case/demo-case-2", label: "CASE-2025-0038", sub: "Medication caution", flag: "high" as const },
+  { href: "/demo/case/demo-case-3", label: "CASE-2025-0035", sub: "Infection / gap", flag: "moderate" as const },
 ];
 
 export function DemoSidebar() {
@@ -52,54 +36,41 @@ export function DemoSidebar() {
         </Link>
       </div>
 
-      {/* Primary nav */}
+      {/* Primary nav: dashboard only */}
       <nav className="flex-1 px-3 pt-4 space-y-0.5">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = item.exact
-            ? pathname === item.href
-            : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-sm text-sm transition-colors group",
-                active
-                  ? "bg-white/12 text-white"
-                  : "text-white/55 hover:text-white/85 hover:bg-white/6"
-              )}
-              aria-current={active ? "page" : undefined}
-            >
-              <Icon
-                className={cn(
-                  "h-4 w-4 shrink-0 transition-colors",
-                  active ? "text-[#B05C6B]" : "text-white/40 group-hover:text-white/60"
-                )}
-              />
-              <div className="flex-1 min-w-0">
-                <span className="font-medium block">{item.label}</span>
-                <span className="text-[10px] text-white/35 block">{item.description}</span>
-              </div>
-              {active && (
-                <ChevronRight className="h-3 w-3 ml-auto text-white/30 shrink-0" />
-              )}
-            </Link>
-          );
-        })}
+        <Link
+          href="/demo"
+          className={cn(
+            "flex items-center gap-3 px-3 py-2 rounded-sm text-sm transition-colors group",
+            pathname === "/demo"
+              ? "bg-white/12 text-white"
+              : "text-white/55 hover:text-white/85 hover:bg-white/6"
+          )}
+          aria-current={pathname === "/demo" ? "page" : undefined}
+        >
+          <LayoutDashboard
+            className={cn(
+              "h-4 w-4 shrink-0 transition-colors",
+              pathname === "/demo" ? "text-[#B05C6B]" : "text-white/40 group-hover:text-white/60"
+            )}
+          />
+          <div className="flex-1 min-w-0">
+            <span className="font-medium block">Dashboard</span>
+            <span className="text-[10px] text-white/35 block">Case overview</span>
+          </div>
+          {pathname === "/demo" && (
+            <ChevronRight className="h-3 w-3 ml-auto text-white/30 shrink-0" />
+          )}
+        </Link>
 
-        {/* Demo cases label */}
+        {/* Demo cases */}
         <div className="pt-4 pb-1 px-3">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-white/25">
             Demo cases
           </p>
         </div>
 
-        {[
-          { href: "/demo/case/demo-case-1", label: "CASE-2025-0041", sub: "Postpartum HTN", flag: "high" },
-          { href: "/demo/case/demo-case-2", label: "CASE-2025-0038", sub: "Medication caution", flag: "high" },
-          { href: "/demo/case/demo-case-3", label: "CASE-2025-0035", sub: "Infection / gap", flag: "moderate" },
-        ].map((item) => {
+        {DEMO_CASE_LINKS.map((item) => {
           const active = pathname === item.href;
           return (
             <Link
@@ -111,6 +82,7 @@ export function DemoSidebar() {
                   ? "bg-white/12 text-white"
                   : "text-white/55 hover:text-white/85 hover:bg-white/6"
               )}
+              aria-current={active ? "page" : undefined}
             >
               <span
                 className={cn(

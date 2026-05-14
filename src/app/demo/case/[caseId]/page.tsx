@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, use } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -59,9 +59,10 @@ type Tab = "flags" | "note" | "data" | "followup";
 export default function DemoCaseDetailPage({
   params,
 }: {
-  params: { caseId: string };
+  params: Promise<{ caseId: string }>;
 }) {
-  const data = DEMO_DATA_BY_CASE[params.caseId];
+  const { caseId } = use(params);
+  const data = DEMO_DATA_BY_CASE[caseId];
   if (!data) notFound();
 
   const { caseData: c, note, flags, vitals, labs, medications, tasks } = data;
@@ -484,6 +485,21 @@ export default function DemoCaseDetailPage({
   );
 }
 
+function splitFlagNarrative(description: string, reasoning: string | null): {
+  summary: string;
+  detailBlocks: string[];
+} {
+  const parts = description
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const summary = parts[0] ?? description.trim();
+  const tail = parts.slice(1);
+  const detailBlocks = [...tail, reasoning?.trim()].filter(Boolean) as string[];
+
+  return { summary, detailBlocks };
+}
+
 function FlagCard({ flag }: { flag: RiskFlag }) {
   const [expanded, setExpanded] = useState(true);
   const evidenceSources = flag.evidence_sources as Array<{
@@ -492,6 +508,12 @@ function FlagCard({ flag }: { flag: RiskFlag }) {
   const suggestedActions = flag.suggested_actions as Array<{
     action: string; urgency: string;
   }> ?? [];
+
+  const { summary, detailBlocks } = splitFlagNarrative(
+    flag.description,
+    flag.ai_reasoning
+  );
+  const hasDetail = detailBlocks.length > 0;
 
   return (
     <div className={cn(
@@ -533,8 +555,24 @@ function FlagCard({ flag }: { flag: RiskFlag }) {
 
       {expanded && (
         <div className="px-4 pb-4 space-y-4 border-t border-[#C9D3DD]/60 bg-white/40">
-          {/* Description */}
-          <p className="text-sm text-[#3D3835] leading-relaxed pt-4">{flag.description}</p>
+          <div className="pt-4 space-y-2">
+            <p className="text-sm text-[#3D3835] leading-relaxed">{summary}</p>
+            {hasDetail && (
+              <details className="rounded-[3px] border border-[#C9D3DD] bg-white/60 text-left group">
+                <summary className="cursor-pointer list-none px-3 py-2 text-xs font-semibold text-[#6B6560] marker:content-none [&::-webkit-details-marker]:hidden flex items-center gap-2">
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0 transition-transform group-open:rotate-180 text-[#B05C6B]" aria-hidden />
+                  Clinical detail and guideline references
+                </summary>
+                <div className="px-3 pb-3 pt-0 border-t border-[#C9D3DD]/70 space-y-3">
+                  {detailBlocks.map((block, i) => (
+                    <p key={i} className="text-xs text-[#3D3835] leading-relaxed whitespace-pre-wrap">
+                      {block}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
 
           {/* Evidence */}
           {evidenceSources.length > 0 && (

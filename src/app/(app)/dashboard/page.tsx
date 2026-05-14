@@ -19,7 +19,7 @@ import {
   formatRelative,
   STAGE_LABELS,
 } from "@/lib/utils";
-import type { Case, VitalSigns, LabResult } from "@/types/database";
+import type { Case } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
