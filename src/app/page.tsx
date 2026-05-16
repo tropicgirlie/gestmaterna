@@ -84,7 +84,7 @@ function LandingContent() {
             This site is not medical advice for patients. If you are unwell postpartum, contact your clinician
             or local emergency services.
           </p>
-          <div className="grid lg:grid-cols-[1fr_380px] gap-12 items-start">
+          <div className="grid lg:grid-cols-[1fr_minmax(0,480px)] gap-12 items-start">
 
             {/* Left: headline + body */}
             <motion.div
@@ -128,7 +128,7 @@ function LandingContent() {
               </motion.div>
             </motion.div>
 
-            {/* Right: statistical callouts - stagger in */}
+            {/* Right: regional surveillance snapshots (definitions differ by registry; see footnote) */}
             <motion.div
               className="space-y-3"
               initial="hidden"
@@ -136,54 +136,84 @@ function LandingContent() {
               variants={{
                 show: {
                   transition: {
-                    staggerChildren: reduceMotion ? 0 : 0.12,
+                    staggerChildren: reduceMotion ? 0 : 0.08,
                     delayChildren: reduceMotion ? 0 : 0.28,
                   },
                 },
               }}
             >
-              {[
-                {
-                  stat: "717",
-                  unit: "deaths",
-                  label: "pregnancy-related deaths in the United States in 2023",
-                  source: "CDC PMSS, MMWR 2025 - most recent published figure",
-                },
-                {
-                  stat: "84%",
-                  unit: "preventable",
-                  label: "of maternal deaths deemed preventable by state maternal mortality review committees",
-                  source: "Trost SL et al. MMWR 2022;71(17):617–623",
-                },
-                {
-                  stat: "53%",
-                  unit: "postpartum",
-                  label: "of pregnancy-related deaths occurred during the postpartum period (after delivery)",
-                  source: "CDC PMSS data 2017–2019; Thoma ME et al. Obstet Gynecol 2023",
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.stat}
-                  variants={fadeUp}
-                  custom={i}
-                  className="p-4 border border-[#C9D3DD] bg-white/60 rounded-[3px]"
-                >
-                  <div className="flex items-baseline gap-2 mb-1.5">
-                    <p className="font-serif text-3xl text-[#B05C6B] leading-none tracking-tight">
-                      {item.stat}
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B6560]">
+                Regional snapshots
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {[
+                  {
+                    region: "United States",
+                    stat: "717",
+                    unit: "deaths",
+                    label: "pregnancy-related deaths recorded in 2023 (national surveillance)",
+                    source: "CDC Pregnancy Mortality Surveillance System; MMWR 2025",
+                  },
+                  {
+                    region: "United Kingdom",
+                    stat: "12.8",
+                    unit: "per 100k",
+                    label: "maternal deaths per 100,000 maternities (2021-2023)",
+                    source: "MBRRACE-UK Saving Lives, Improving Mothers' Care (NPEU Oxford), 2025 report",
+                  },
+                  {
+                    region: "Ireland",
+                    stat: "9.0",
+                    unit: "per 100k",
+                    label: "maternal mortality ratio per 100,000 maternities (2021-2023)",
+                    source: "MDE Ireland / National Perinatal Epidemiology Centre, UCC (Data Brief 8)",
+                  },
+                  {
+                    region: "Brazil",
+                    stat: "67",
+                    unit: "per 100k",
+                    label: "modeled maternal deaths per 100,000 live births (2023)",
+                    source: "World Bank SH.STA.MMRT; WHO Trends in Maternal Mortality series",
+                  },
+                ].map((item, i) => (
+                  <motion.div
+                    key={item.region}
+                    variants={fadeUp}
+                    custom={i}
+                    className="p-3 border border-[#C9D3DD] bg-white/60 rounded-[3px]"
+                  >
+                    <p className="text-[9px] font-semibold text-[#B05C6B]/85 uppercase tracking-wider mb-1.5">
+                      {item.region}
                     </p>
-                    <span className="text-[10px] font-semibold text-[#B05C6B]/70 uppercase tracking-wider">
-                      {item.unit}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#1E1E1E] leading-snug mb-1.5">
-                    {item.label}
-                  </p>
-                  <p className="text-[10px] text-[#6B6560] font-sans">
-                    {item.source}
-                  </p>
-                </motion.div>
-              ))}
+                    <div className="flex items-baseline gap-1.5 mb-1">
+                      <p className="font-serif text-2xl text-[#B05C6B] leading-none tracking-tight">
+                        {item.stat}
+                      </p>
+                      <span className="text-[9px] font-semibold text-[#B05C6B]/70 uppercase tracking-wider leading-none">
+                        {item.unit}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#1E1E1E] leading-snug mb-1">
+                      {item.label}
+                    </p>
+                    <p className="text-[9px] text-[#6B6560] font-sans leading-snug">
+                      {item.source}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+              <div className="space-y-2 pt-1 border-t border-[#C9D3DD]/70">
+                <p className="text-[10px] text-[#6B6560] leading-snug">
+                  <span className="font-medium text-[#1E1E1E]">Registry note: </span>
+                  Countries use different denominators and methods (maternities vs live births; direct surveillance vs
+                  modeled estimates). Interpret figures in local clinical governance context, not as a rank order.
+                </p>
+                <p className="text-[10px] text-[#6B6560] leading-snug">
+                  <span className="font-medium text-[#1E1E1E]">United States (MMRC context): </span>
+                  84% of reviewed deaths deemed preventable (Trost SL et al., MMWR 2022); 53% of pregnancy-related deaths
+                  occurred postpartum (CDC PMSS 2017-2019; Thoma ME et al., Obstet Gynecol 2023).
+                </p>
+              </div>
             </motion.div>
           </div>
 
